@@ -1,0 +1,4 @@
+[Service]
+Type=oneshot
+User=calvin
+ExecStart=/home/calvin/bme280-lab/bin/python /home/calvin/bme280-lab/log_reading.py

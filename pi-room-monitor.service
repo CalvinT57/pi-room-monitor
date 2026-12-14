@@ -1,0 +1,12 @@
+[Unit]
+Description=Pi Room Monitor
+
+[Service]
+User=calvin
+WorkingDirectory=/home/calvin/bme280-lab
+ExecStart=/home/calvin/bme280-lab/bin/python /home/calvin/bme280-lab/dashboard.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
