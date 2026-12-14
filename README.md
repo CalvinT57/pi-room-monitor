@@ -4,7 +4,7 @@ I built a room monitor with a Raspberry Pi 400 and a BME280 sensor.
 It measures temperature, humidity, and air pressure and displays live
 readings and a 24-hour temperature chart on my iPhone over my local network.
 
-![Live sensor readings and temperature history on my iPhone](screenshots/08-temperature-history-chart-on-iphone.png)
+![Live sensor readings and temperature history on my iPhone](screenshots/08-temperature-history-chart-on-iphone-2.png)
 
 ## How it works
 
