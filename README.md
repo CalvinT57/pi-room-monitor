@@ -24,3 +24,11 @@ chart leaves a gap when the Pi is offline.
 ## Next phase
 
 Send sensor readings to Azure while keeping the local dashboard working.
+
+## Azure IoT Hub
+
+I registered the Raspberry Pi as an IoT device and sent its latest logged
+temperature, humidity, and pressure reading to Azure IoT Hub as JSON.
+I verified that Azure received the same reading using Azure Cloud Shell.
+
+![First sensor reading received in Azure IoT Hub](screenshots/10-first-pi-reading-in-azure.png)
