@@ -21,10 +21,6 @@ roughly one minute apart, and opened the dashboard on my iPhone after
 rebooting the Pi without manually starting the app. I also saw that the
 chart leaves a gap when the Pi is offline.
 
-## Next phase
-
-Send sensor readings to Azure while keeping the local dashboard working.
-
 ## Azure IoT Hub
 
 I registered the Raspberry Pi as an IoT device and sent its latest logged
@@ -32,3 +28,19 @@ temperature, humidity, and pressure reading to Azure IoT Hub as JSON.
 I verified that Azure received the same reading using Azure Cloud Shell.
 
 ![First sensor reading received in Azure IoT Hub](screenshots/10-first-pi-reading-in-azure.png)
+
+A separate systemd timer sends the latest logged reading to Azure every
+five minutes. The local dashboard and CSV logger run independently.
+
+### 11. Automatic Azure readings
+
+Azure Cloud Shell received two readings from the Pi five minutes apart.
+
+![Two Raspberry Pi telemetry messages five minutes apart in Azure Cloud Shell](screenshots/11-azure-automatic-readings.png)
+
+### 12. Azure uploads after reboot
+
+After rebooting, I checked the journal for the current boot. It showed a
+successful Azure upload, and the timer listed its next run.
+
+![Successful Azure upload and next timer run after a Pi reboot](screenshots/12-azure-upload-after-reboot.png)
