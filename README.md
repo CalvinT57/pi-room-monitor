@@ -21,6 +21,25 @@ roughly one minute apart, and opened the dashboard on my iPhone after
 rebooting the Pi without manually starting the app. I also saw that the
 chart leaves a gap when the Pi is offline.
 
+## Logger pause and recovery test
+
+I paused the scheduled logger while keeping the dashboard online. The live temperature and “Last read” time kept updating, but the history chart stayed at 23 readings. After I restarted the timer, the chart reached 25 readings.
+
+To repeat the test, note the chart count, then run these commands on the Pi:
+
+```bash
+sudo systemctl stop pi-room-logger.timer
+systemctl is-active pi-room-logger.timer
+```
+
+Wait two to three minutes and refresh the dashboard. Compare the live timestamp with the chart count. Then start the logger again:
+
+```bash
+sudo systemctl start pi-room-logger.timer
+```
+
+Refresh after the next scheduled reading and check that the chart is collecting new samples again.
+
 ## Azure IoT Hub
 
 I registered the Raspberry Pi as an IoT device and sent its latest logged
