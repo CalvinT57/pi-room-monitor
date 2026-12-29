@@ -40,6 +40,9 @@ sudo systemctl start pi-room-logger.timer
 
 Refresh after the next scheduled reading and check that the chart is collecting new samples again.
 
+![Logger paused: chart stays at 23 readings](screenshots/02-dashboard-logger-paused.png)
+![Logger restarted: chart reaches 25 readings](screenshots/03-dashboard-recovered.png)
+
 ## Azure IoT Hub
 
 I registered the Raspberry Pi as an IoT device and sent its latest logged
