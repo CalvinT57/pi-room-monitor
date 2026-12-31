@@ -43,6 +43,21 @@ Refresh after the next scheduled reading and check that the chart is collecting 
 ![Logger paused: chart stays at 23 readings](screenshots/02-dashboard-logger-paused.png)
 ![Logger restarted: chart reaches 25 readings](screenshots/03-dashboard-recovered.png)
 
+## Remote Access Over 5G
+
+I turned off Wi-Fi on my iPhone and opened the Pi dashboard over 5G using Tailscale. The dashboard showed a fresh sensor reading and the full 24-hour temperature chart.
+
+![Pi Room Monitor on an iPhone over 5G](screenshots/remote-access/05-dashboard-over-cellular.png)
+
+## Sensor Failure and Recovery
+
+I simulated a sensor failure to see what the dashboard would show. It kept the last good reading visible, marked it as stale, and showed how old it was. When fresh readings returned, the warning cleared. I also verified that the service logs recorded both events.
+
+- [Normal dashboard](screenshots/remote-access/01-dashboard-fresh.png)
+- [Stale reading warning](screenshots/remote-access/02-stale-alert.png)
+- [Dashboard after recovery](screenshots/remote-access/03-stale-alert-recovered.png)
+- [Failure and recovery logs](screenshots/remote-access/04-sensor-failure-and-recovery-logs.png)
+
 ## Azure IoT Hub
 
 I registered the Raspberry Pi as an IoT device and sent its latest logged
